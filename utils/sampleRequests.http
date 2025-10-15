@@ -1,0 +1,40 @@
+### Sample HTTP requests (use with VSCode REST Client or Postman)
+
+### Register
+POST http://localhost:5000/api/auth/register
+Content-Type: application/json
+
+{
+  "name": "Test User",
+  "email": "test@example.com",
+  "password": "password123"
+}
+
+### Login
+POST http://localhost:5000/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "test@example.com",
+  "password": "password123"
+}
+
+### Create Post (protected)
+POST http://localhost:5000/api/posts
+Authorization: Bearer <token>
+Content-Type: application/json
+
+{
+  "title": "My First Post",
+  "content": "Hello world!"
+}
+
+### Add Comment (protected)
+POST http://localhost:5000/api/comments
+Authorization: Bearer <token>
+Content-Type: application/json
+
+{
+  "post": "<postId>",
+  "text": "Nice post!"
+}
